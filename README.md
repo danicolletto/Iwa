@@ -69,3 +69,8 @@ O site agora organiza a experiência em áreas independentes: Início, Reflexão
 ## Correção v9.1 — tela inicial e navegação
 
 Correção de compatibilidade: a tela inicial agora permanece visível como fallback mesmo se o JavaScript demorar a carregar. A navegação entre seções foi simplificada e inicializada de forma defensiva. Se o navegador bloquear o script, o conteúdo inicial não fica em branco.
+
+
+## Correção v9.2 — menu móvel
+
+O menu agora possui inicialização independente dos demais scripts, atributos de acessibilidade, controle explícito de abertura/fechamento e regras CSS específicas para telas pequenas. Isso evita que uma falha em outro recurso impeça o botão do menu de responder.

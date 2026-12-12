@@ -56,3 +56,11 @@
 
 #inicio.view-active { display: flex !important; }
 .app-view.view-active:not(#inicio) { display: block !important; }
+
+/* Correção robusta do menu móvel */
+@media (max-width: 760px) {
+  .topbar { position: sticky; }
+  #mainNav { display: none !important; }
+  #mainNav.open { display: flex !important; position: absolute; top: 70px; left: 0; right: 0; z-index: 1000; background: var(--paper); padding: 20px 6vw; flex-direction: column; align-items: flex-start; gap: 19px; border-bottom: 1px solid var(--line); box-shadow: 0 12px 20px rgba(0,0,0,.08); }
+  #menuToggle { display: block !important; cursor: pointer; position: relative; z-index: 1001; padding: 8px 10px; }
+}

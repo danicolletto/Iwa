@@ -1,3 +1,32 @@
+/* Menu móvel independente dos demais recursos */
+(function () {
+  function bindMenu() {
+    var button = document.getElementById("menuToggle");
+    var menu = document.getElementById("mainNav");
+    if (!button || !menu || button.dataset.menuReady === "1") return;
+    button.dataset.menuReady = "1";
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      var isOpen = menu.classList.toggle("open");
+      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      button.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+    });
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menu.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", "Abrir menu");
+      });
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindMenu);
+  } else {
+    bindMenu();
+  }
+})();
+
 const reflections=[
  {text:"O caráter não se revela apenas no que dizemos, mas no cuidado que colocamos em nossas escolhas.",origin:"Reflexão autoral do IWÁ, inspirada no valor ético de Ìwà na tradição iorubá. Não é citação literal nem provérbio tradicional.",question:"Que atitude concreta pode aproximar suas escolhas dos valores que você deseja cultivar?"},
  {text:"A coragem também está em reconhecer quando é hora de mudar a rota.",origin:"Reflexão autoral do IWÁ. A imagem do caminho é usada aqui como metáfora contemporânea, não como ensinamento ritual.",question:"Em que situação você precisa trocar a insistência pela capacidade de aprender?"},
