@@ -47,3 +47,8 @@ Para publicar, substitua `index.html` e `script.js`, mantendo `style.css` e a pa
 ## Atualização editorial v6 — essência e reflexão
 
 Os verbetes dos Orixás foram revisados para que a página conduza da contextualização tradicional a uma reflexão ética e cotidiana. Cada texto separa: (1) contexto religioso introdutório, (2) reflexão autoral do IWÁ, e (3) pergunta para auto-observação. As reflexões não são apresentadas como itãs, fundamentos ou definições universais dos Orixás. A linguagem reforça que narrativas e práticas variam entre casas e linhagens.
+
+
+## Atualização editorial — reflexões inspiradas nos Orixás
+
+A seção dos Orixás foi revisada para deixar de funcionar como uma sequência de verbetes explicativos. Cada página é apresentada como uma reflexão autoral do IWÁ, inspirada em temas e narrativas associados a cada Orixá. O texto distingue inspiração contemporânea de fundamento religioso, evita reduzir Orixás a virtudes simples e preserva avisos sobre variações entre casas, linhagens e tradições.
