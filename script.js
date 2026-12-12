@@ -53,3 +53,46 @@ document.getElementById("saveEntry").onclick=()=>{if(activeEntry)saveFav(entries
 const note=document.getElementById("reflectionInput");note.value=localStorage.getItem(NOTE)||"";document.getElementById("saveNote").onclick=()=>{localStorage.setItem(NOTE,note.value);document.getElementById("noteStatus").textContent="Sua anotação foi salva neste dispositivo.";toast("Anotação salva.")};
 renderFav();
 const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");toggle.onclick=()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))};nav.querySelectorAll("a").forEach(a=>a.onclick=()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")});
+
+
+// Navegação em áreas independentes: Início, reflexão, biblioteca, jornada e favoritos.
+(function(){
+  const viewIds = ["inicio","reflexao","caminhos","jornada","favoritos","sobre"];
+  const views = viewIds.map(id=>document.getElementById(id)).filter(Boolean);
+  const nav = document.getElementById("mainNav");
+  function activateView(id, updateHash=true){
+    if(id==="detailSection") id="caminhos";
+    if(id==="sobre") id="inicio";
+    if(!viewIds.includes(id)) id="inicio";
+    views.forEach(v=>{
+      const active = (id==="inicio" && (v.id==="inicio" || v.id==="sobre")) ? true : v.id===id;
+      v.classList.toggle("view-active",active);
+    });
+    if(nav){
+      nav.querySelectorAll("a").forEach(a=>{
+        const target=a.getAttribute("href").slice(1);
+        const current=(id==="inicio" && target==="inicio") || target===id || (id==="caminhos" && target==="caminhos");
+        if(current) a.setAttribute("aria-current","page");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    if(updateHash && location.hash!=="#"+id) history.replaceState(null,"","#"+id);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a) return;
+    const id=a.getAttribute("href").slice(1);
+    if(viewIds.includes(id) || id==="sobre"){
+      e.preventDefault();
+      activateView(id);
+      if(nav){
+        nav.classList.remove("open");
+        const toggle=document.getElementById("menuToggle");
+        if(toggle) toggle.setAttribute("aria-expanded","false");
+      }
+    }
+  });
+  const initial=location.hash.replace("#","");
+  activateView(viewIds.includes(initial)?initial:"inicio",false);
+})();

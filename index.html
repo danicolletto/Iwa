@@ -13,10 +13,10 @@
 <header class="topbar">
   <a class="brand" href="#inicio"><span class="brand-mark">I</span><span>IWÁ<small>SABEDORIA ANCESTRAL</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-  <nav id="mainNav"><a href="#inicio">Início</a><a href="#reflexao">Reflexão do dia</a><a href="#caminhos">Caminhos</a><a href="#jornada">Jornada interior</a><a href="#favoritos">Favoritos <span id="favoriteCount">0</span></a></nav>
+  <nav id="mainNav"><a href="#inicio">Início</a><a href="#reflexao">Reflexão do dia</a><a href="#caminhos">Biblioteca</a><a href="#jornada">Meu espaço</a><a href="#favoritos">Favoritos <span id="favoriteCount">0</span></a></nav>
 </header>
 <main>
-<section class="hero" id="inicio">
+<section class="app-view hero" id="inicio">
   <div class="hero-content">
     <p class="eyebrow"><span></span> CONHECER · REFLETIR · TRANSFORMAR</p>
     <h1>Sabedoria ancestral<br><em>para transformar o presente.</em></h1>
@@ -27,10 +27,10 @@
   <div class="hero-bottom">ANCESTRALIDADE <span>✳</span> CONSCIÊNCIA <span>✳</span> CRESCIMENTO HUMANO</div>
 </section>
 
-<section class="daily section" id="reflexao">
+<section class="app-view daily section" id="reflexao">
  <div class="section-heading"><p class="eyebrow">UMA PAUSA PARA O AGORA</p><h2>Uma ideia para<br><em>acompanhar seu dia.</em></h2><p class="section-intro">Pequenos encontros com grandes perguntas. Leia, respire e leve uma reflexão para sua vida.</p></div>
  <article class="daily-card">
-  <img class="daily-image" src="assets/ogum.jpg" alt="Rio entre pedras e vegetação ao pôr do sol">
+  <img class="daily-image" src="assets/ogum.jpg" alt="Ilustração artística inspirada em Ogum">
   <div class="daily-top"><span class="tag">REFLEXÃO DO DIA</span><span id="todayDate"></span></div>
   <div class="quote-mark">“</div><blockquote id="dailyQuote"></blockquote>
   <p class="quote-note" id="dailyOrigin"></p>
@@ -39,9 +39,9 @@
  </article>
 </section>
 
-<section class="paths section" id="caminhos">
+<section class="app-view paths section" id="caminhos">
  <div class="section-heading"><p class="eyebrow">CAMINHOS DE SABEDORIA</p><h2>Conhecimentos antigos,<br><em>perguntas para o presente.</em></h2><p class="section-intro">Explore temas da vida humana por meio de conceitos, narrativas e tradições. Cada caminho identifica sua fonte e distingue o conhecimento tradicional das reflexões autorais do IWÁ.</p></div>
- <div class="filter-row"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="carater">Caráter e essência</button><button class="filter" data-filter="equilibrio">Equilíbrio</button><button class="filter" data-filter="coragem">Coragem e ação</button><button class="filter" data-filter="comunidade">Ancestralidade e comunidade</button><button class="filter" data-filter="orixas">Orixás</button></div>
+ <div class="library-intro"><span class="tag">BIBLIOTECA DE SABEDORIA</span><p>Escolha um tema. Você pode explorar um caminho por vez, sem pressa.</p></div><div class="filter-row"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="carater">Caráter e essência</button><button class="filter" data-filter="equilibrio">Equilíbrio</button><button class="filter" data-filter="coragem">Coragem e ação</button><button class="filter" data-filter="comunidade">Ancestralidade e comunidade</button><button class="filter" data-filter="orixas">Orixás</button></div>
  <div class="path-grid" id="pathGrid">
   <article class="path-card" data-theme="carater"><img class="path-image" src="assets/ancestralidade.png" alt="Árvore ancestral e raízes"><span class="number">01 / ESSÊNCIA</span><span class="symbol">✳</span><p class="tag">CONCEITO IORUBÁ</p><h3>Ìwà</h3><p class="subtitle">Caráter, modo de ser e conduta.</p><p>Na reflexão ética iorubá, o caráter tem importância central. A expressão <em>ìwà l’ẹwà</em> é frequentemente traduzida como “caráter é beleza”.</p><button class="read-link" data-entry="iwa">Explorar este caminho <span>→</span></button></article>
   <article class="path-card" data-theme="carater"><img class="path-image" src="assets/ancestralidade.png" alt="Árvore ancestral sob o céu noturno"><span class="number">02 / IDENTIDADE</span><span class="symbol">◉</span><p class="tag">CONCEITO IORUBÁ</p><h3>Orí</h3><p class="subtitle">Cabeça; dimensão pessoal e espiritual.</p><p>Em contextos iorubás, Orí pode envolver sentidos físicos, pessoais e espirituais ligados à individualidade e ao destino.</p><button class="read-link" data-entry="ori">Explorar este caminho <span>→</span></button></article>
@@ -75,14 +75,14 @@
  <p class="source-note" id="detailSource"></p>
 </section>
 
-<section class="reflection section" id="jornada">
+<section class="app-view reflection section" id="jornada">
  <div class="section-heading"><p class="eyebrow">SUA JORNADA INTERIOR</p><h2>O que você está<br><em>cultivando em si?</em></h2><p class="section-intro">Autoconhecimento não é encontrar respostas prontas. É aprender a fazer perguntas mais verdadeiras.</p></div>
  <div class="prompt-card"><span class="tag">UM EXERCÍCIO DE PRESENÇA</span><p class="prompt-question">Que atitude sua, hoje, pode expressar a pessoa que você deseja se tornar?</p><label for="reflectionInput">Escreva para você. Este espaço é seu.</label><textarea id="reflectionInput" rows="4" placeholder="Hoje, eu quero cultivar..."></textarea><div class="prompt-footer"><span>Suas anotações ficam neste dispositivo.</span><button class="button button-dark" id="saveNote">Salvar reflexão</button></div><p id="noteStatus" class="saved-message"></p></div>
 </section>
 
-<section class="favorites section" id="favoritos"><div class="section-heading"><p class="eyebrow">SEU PEQUENO ACERVO</p><h2>Palavras para<br><em>levar com você.</em></h2></div><div id="favoritesList" class="favorites-list"></div></section>
+<section class="app-view favorites section" id="favoritos"><div class="section-heading"><p class="eyebrow">SEU PEQUENO ACERVO</p><h2>Palavras para<br><em>levar com você.</em></h2></div><div id="favoritesList" class="favorites-list"></div></section>
 
-<section class="about section"><p class="eyebrow">CONHECIMENTO COM RESPONSABILIDADE</p><h2>Honrar a sabedoria<br><em>é honrar suas raízes.</em></h2><p>IWÁ é um projeto independente de aprendizado e reflexão. As tradições iorubás, as diversas tradições Bantu, a Umbanda e outras religiões afro-brasileiras têm histórias e fundamentos próprios. Não são sistemas intercambiáveis. Os textos autorais do IWÁ são identificados como reflexões; narrativas sagradas e conceitos tradicionais exigem fonte, contexto e respeito às comunidades que os preservam.</p></section>
+<section class="app-view about section" id="sobre"><p class="eyebrow">CONHECIMENTO COM RESPONSABILIDADE</p><h2>Honrar a sabedoria<br><em>é honrar suas raízes.</em></h2><p>IWÁ é um projeto independente de aprendizado e reflexão. As tradições iorubás, as diversas tradições Bantu, a Umbanda e outras religiões afro-brasileiras têm histórias e fundamentos próprios. Não são sistemas intercambiáveis. Os textos autorais do IWÁ são identificados como reflexões; narrativas sagradas e conceitos tradicionais exigem fonte, contexto e respeito às comunidades que os preservam.</p></section>
 </main>
 <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">I</span><span>IWÁ<small>SABEDORIA ANCESTRAL</small></span></a><p>Conhecer. Refletir. Transformar.</p><span class="copyright">© <span id="year"></span> IWÁ</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
