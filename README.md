@@ -35,3 +35,15 @@ Referências de apoio para esta atualização:
 - Lisa Earl Castillo, “The ‘Ketu Nation’ of Brazilian Candomblé in Historical Context”, History in Africa, 2021.
 - Protocolo de Consulta: Povos e Comunidades Tradicionais de Matriz Africana, seção sobre Candomblé.
 - Rota da Fé Afro-Indígena em Pernambuco, Universidade Católica de Pernambuco.
+
+
+## Atualização v5 — Orixás
+
+Esta versão amplia a seção de caminhos com verbetes introdutórios sobre Oxóssi, Iemanjá, Oxalá, Obaluaiê/Omolu, Xangô, Iansã/Oyá, Nanã, Ossaim, Oxumarê, Logunedé, Obá e Ewá. Os textos distinguem referências acadêmicas de reflexões autorais e alertam que narrativas e fundamentos variam entre casas e linhagens. As imagens atuais são reutilizadas como ilustrações editoriais, não como retratos canônicos dos Orixás.
+
+Para publicar, substitua `index.html` e `script.js`, mantendo `style.css` e a pasta `assets` já publicada. Se preferir, envie o pacote completo e mantenha os caminhos da pasta `assets`.
+
+
+## Atualização editorial v6 — essência e reflexão
+
+Os verbetes dos Orixás foram revisados para que a página conduza da contextualização tradicional a uma reflexão ética e cotidiana. Cada texto separa: (1) contexto religioso introdutório, (2) reflexão autoral do IWÁ, e (3) pergunta para auto-observação. As reflexões não são apresentadas como itãs, fundamentos ou definições universais dos Orixás. A linguagem reforça que narrativas e práticas variam entre casas e linhagens.
