@@ -52,3 +52,10 @@ Os verbetes dos Orixás foram revisados para que a página conduza da contextual
 ## Atualização editorial — reflexões inspiradas nos Orixás
 
 A seção dos Orixás foi revisada para deixar de funcionar como uma sequência de verbetes explicativos. Cada página é apresentada como uma reflexão autoral do IWÁ, inspirada em temas e narrativas associados a cada Orixá. O texto distingue inspiração contemporânea de fundamento religioso, evita reduzir Orixás a virtudes simples e preserva avisos sobre variações entre casas, linhagens e tradições.
+
+
+## Atualização visual v8 — imagens próprias para as reflexões
+
+A pasta `assets` agora inclui ilustrações editoriais individuais para Èṣù, Ogum, Oxóssi, Oxum, Iemanjá, Oxalá, Xangô, Iansã, Nanã, Obaluaiê/Omolu, Ossaim, Oxumarê, Logunedé, Obá, Ewá e Ancestralidade. As imagens foram criadas como uma série visual coesa e recortadas de uma prancha 4×4. São interpretações artísticas contemporâneas, não retratos oficiais, imagens litúrgicas ou representações autorizadas por comunidades religiosas.
+
+Para publicar esta versão, envie a pasta `assets` inteira e substitua `index.html`. Mantenha `style.css` e `script.js` da versão v7. Preserve exatamente os nomes e caminhos dos arquivos.
