@@ -4,114 +4,92 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#182b35">
-  <meta name="description" content="IWÁ — uma jornada de autoconhecimento inspirada na sabedoria ancestral africana.">
-  <title>IWÁ — A beleza de ser</title>
+  <meta name="description" content="IWÁ — sabedoria ancestral, reflexão e autoconhecimento.">
+  <title>IWÁ — Biblioteca da Ancestralidade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="IWÁ, início">
-      <span class="brand-mark">I</span>
-      <span>IWÁ<small>A BELEZA DE SER</small></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-    <nav id="mainNav">
-      <a href="#inicio" class="nav-link active">Início</a>
-      <a href="#reflexao" class="nav-link">Reflexões</a>
-      <a href="#sabedoria" class="nav-link">Sabedoria</a>
-      <a href="#favoritos" class="nav-link">Favoritos <span id="favoriteCount" class="count">0</span></a>
-    </nav>
-  </header>
+<header class="topbar">
+  <a class="brand" href="#inicio"><span class="brand-mark">I</span><span>IWÁ<small>A BELEZA DE SER</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="#inicio" class="nav-link active">Início</a>
+    <a href="#biblioteca" class="nav-link">Biblioteca</a>
+    <a href="#jornada" class="nav-link">Jornada interior</a>
+    <a href="#favoritos" class="nav-link">Favoritos <span id="favoriteCount" class="count">0</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <p class="eyebrow"><span></span> UM ENCONTRO COM A SUA ESSÊNCIA</p>
+    <h1>A beleza de ser<br><em>começa por dentro.</em></h1>
+    <p class="hero-copy">Uma jornada de autoconhecimento inspirada na sabedoria ancestral africana, no respeito às tradições e na transformação de cada dia.</p>
+    <a class="button button-gold" href="#biblioteca">Explorar a biblioteca <span>↗</span></a>
+  </div>
+  <div class="hero-art"><div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-word">IWÁ</div><div class="art-caption">CARÁTER É BELEZA</div></div>
+  <div class="hero-bottom">SABEDORIA ANCESTRAL <span>✳</span> PRESENÇA <span>✳</span> AUTOCONHECIMENTO</div>
+</section>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-        <p class="eyebrow"><span></span> UM ENCONTRO COM A SUA ESSÊNCIA</p>
-        <h1>A beleza de ser<br><em>começa por dentro.</em></h1>
-        <p class="hero-copy">Uma jornada de autoconhecimento inspirada na sabedoria ancestral africana, no respeito às tradições e na transformação de cada dia.</p>
-        <a class="button button-gold" href="#mensagem">Começar minha jornada <span>↗</span></a>
-      </div>
-      <div class="hero-art" aria-label="Arte abstrata inspirada em formas e cores africanas">
-        <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="art-word">IWÁ</div>
-        <div class="art-caption">CARÁTER É BELEZA</div>
-      </div>
-      <div class="hero-bottom">SABEDORIA ANCESTRAL <span>✳</span> PRESENÇA <span>✳</span> AUTOCONHECIMENTO</div>
-    </section>
+<section class="daily section" id="mensagem">
+  <div class="section-heading"><p class="eyebrow">PAUSA PARA O AGORA</p><h2>Uma palavra para<br><em>acompanhar seu dia.</em></h2></div>
+  <article class="daily-card">
+    <div class="daily-top"><span class="tag">REFLEXÃO DO DIA</span><span id="todayDate"></span></div>
+    <div class="quote-mark">“</div>
+    <blockquote id="dailyQuote">O caráter não se revela apenas no que dizemos, mas no cuidado que colocamos em nossas escolhas.</blockquote>
+    <p class="quote-note">Reflexão autoral do IWÁ, inspirada no valor ético de Ìwà na filosofia iorubá. Não é provérbio tradicional nem citação literal.</p>
+    <div class="card-actions"><button class="text-button" id="saveDaily">♡ Guardar reflexão</button><button class="text-button" id="shareDaily">Compartilhar ↗</button></div>
+  </article>
+</section>
 
-    <section class="daily section" id="mensagem">
-      <div class="section-heading">
-        <p class="eyebrow">PAUSA PARA O AGORA</p>
-        <h2>Uma palavra para<br><em>acompanhar seu dia.</em></h2>
-      </div>
-      <article class="daily-card">
-        <div class="daily-top"><span class="tag">REFLEXÃO DO DIA</span><span id="todayDate"></span></div>
-        <div class="quote-mark">“</div>
-        <blockquote id="dailyQuote">O caráter é uma beleza que não depende do olhar de ninguém: revela-se nas escolhas que fazemos quando ninguém está vendo.</blockquote>
-        <p class="quote-note">Uma reflexão contemporânea inspirada no valor atribuído ao caráter em tradições iorubás. Não é uma citação literal de fonte tradicional.</p>
-        <div class="card-actions">
-          <button class="text-button" id="saveDaily">♡ Guardar reflexão</button>
-          <button class="text-button" id="shareDaily">Compartilhar ↗</button>
-        </div>
-      </article>
-    </section>
+<section class="library section" id="biblioteca">
+  <div class="section-heading"><p class="eyebrow">BIBLIOTECA DA ANCESTRALIDADE</p><h2>Conhecimento que cria<br><em>raízes e caminhos.</em></h2><p class="section-intro">Explore conceitos, aproxime-se das tradições e encontre perguntas que acompanhem sua jornada. Cada verbete distingue contexto cultural, interpretação e reflexão contemporânea.</p></div>
+  <div class="filter-row" role="group" aria-label="Filtrar biblioteca">
+    <button class="filter active" data-filter="todos">Todos</button>
+    <button class="filter" data-filter="conceito">Filosofia iorubá</button>
+    <button class="filter" data-filter="orixa">Orixás e tradições</button>
+  </div>
+  <div class="library-grid" id="libraryGrid">
+    <article class="library-card" data-kind="conceito">
+      <span class="card-index">01 / CARÁTER</span><span class="card-symbol">✳</span><p class="tag">CONCEITO IORUBÁ</p><h3>Ìwà</h3><p class="card-subtitle">Caráter, modo de ser e conduta.</p><p>Na reflexão ética iorubá, Ìwà ocupa lugar central. A expressão <em>ìwà l’ẹwà</em> é conhecida como “caráter é beleza”: a qualidade de uma pessoa também se expressa na maneira como age e convive.</p><button class="read-more" data-open="iwa">Ler reflexão <span>→</span></button>
+    </article>
+    <article class="library-card" data-kind="conceito">
+      <span class="card-index">02 / CAMINHO</span><span class="card-symbol">◉</span><p class="tag">CONCEITO IORUBÁ</p><h3>Orí</h3><p class="card-subtitle">Cabeça; dimensão ligada à pessoa e ao destino.</p><p>Em tradições iorubás, Orí pode ter sentidos físicos, pessoais e espirituais. Estudos discutem sua relação com identidade, destino e responsabilidade; não é apenas sinônimo simples de “intuição”.</p><button class="read-more" data-open="ori">Ler reflexão <span>→</span></button>
+    </article>
+    <article class="library-card" data-kind="conceito">
+      <span class="card-index">03 / POTÊNCIA</span><span class="card-symbol">✧</span><p class="tag">CONCEITO IORUBÁ</p><h3>Àṣẹ</h3><p class="card-subtitle">Poder de realização e eficácia sagrada.</p><p>Àṣẹ é um conceito religioso e cosmológico importante em contextos iorubás e afro-diaspóricos. Seu significado não se reduz a “energia positiva”: envolve força, autoridade e capacidade de fazer acontecer, conforme o contexto.</p><button class="read-more" data-open="ase">Ler reflexão <span>→</span></button>
+    </article>
+    <article class="library-card featured-card" data-kind="orixa">
+      <span class="card-index">04 / RESPONSABILIDADE</span><span class="card-symbol">↗</span><p class="tag">TRADIÇÃO IORUBÁ</p><h3>Èṣù</h3><p class="card-subtitle">Mediação, comunicação e responsabilidade.</p><p>Na cosmologia iorubá, Èṣù tem papel complexo ligado à comunicação, ao movimento e à mediação. Não deve ser confundido automaticamente com o diabo cristão: essa associação resulta de leituras coloniais e sincréticas que não explicam sua tradição de origem.</p><button class="read-more" data-open="esu">Ler reflexão <span>→</span></button>
+    </article>
+    <article class="library-card future-card" data-kind="orixa">
+      <span class="card-index">EM CONSTRUÇÃO</span><span class="card-symbol">☼</span><p class="tag">SABEDORIA DOS ORIXÁS</p><h3>Outros Orixás</h3><p class="card-subtitle">Histórias, atributos e tradições diversas.</p><p>Oxalá, Ogum, Oxum, Iemanjá, Xangô e muitos outros merecem verbetes próprios, construídos com fontes e com a participação de pessoas das tradições. Não existe uma descrição única que represente todas as casas e linhagens.</p><span class="coming-soon">Novos estudos em breve</span>
+    </article>
+  </div>
+</section>
 
-    <section class="reflection section" id="reflexao">
-      <div class="section-heading">
-        <p class="eyebrow">OLHAR PARA DENTRO</p>
-        <h2>O que você está<br><em>cultivando em si?</em></h2>
-        <p class="section-intro">Autoconhecimento não é encontrar respostas prontas. É aprender a fazer perguntas mais verdadeiras.</p>
-      </div>
-      <div class="prompt-card">
-        <div class="prompt-number">01 / SUA PAUSA</div>
-        <p class="prompt-question">Que atitude sua, hoje, pode expressar a pessoa que você deseja se tornar?</p>
-        <label for="reflectionInput">Escreva para você. Este espaço é seu.</label>
-        <textarea id="reflectionInput" rows="4" placeholder="Hoje, eu quero cultivar..."></textarea>
-        <div class="prompt-footer"><span>Suas anotações ficam neste dispositivo.</span><button class="button button-dark" id="saveNote">Salvar reflexão</button></div>
-        <p class="saved-message" id="noteStatus" role="status"></p>
-      </div>
-    </section>
+<section class="detail-section section" id="detailSection" hidden>
+  <button class="back-link" id="closeDetail">← Voltar à biblioteca</button>
+  <p class="eyebrow" id="detailEyebrow">APROFUNDAR</p>
+  <h2 id="detailTitle">Ìwà</h2>
+  <p class="detail-lead" id="detailLead"></p>
+  <div class="detail-columns"><article><h3>Contexto</h3><p id="detailContext"></p><h3>Uma reflexão para hoje</h3><p id="detailReflection"></p></article><aside><span class="tag">PERGUNTA PARA LEVAR COM VOCÊ</span><p id="detailQuestion" class="detail-question"></p><button class="button button-dark" id="saveDetail">♡ Guardar esta reflexão</button></aside></div>
+  <p class="source-note" id="detailSource"></p>
+</section>
 
-    <section class="wisdom section" id="sabedoria">
-      <div class="wisdom-intro">
-        <p class="eyebrow">RAÍZES QUE ENSINAM</p>
-        <h2>Sabedoria que<br><em>atravessa gerações.</em></h2>
-        <p>Conhecer uma tradição é aproximar-se dela com respeito, escuta e disposição para aprender. Explore conceitos e caminhos de reflexão sem reduzir a riqueza dos saberes ancestrais.</p>
-      </div>
-      <div class="wisdom-card">
-        <div class="wisdom-symbol">✳</div>
-        <p class="tag">CONCEITO IORUBÁ</p>
-        <h3>Ìwà</h3>
-        <p class="wisdom-meaning">Caráter, modo de ser, qualidade da conduta.</p>
-        <p>Em expressões da tradição iorubá, o caráter ocupa um lugar central na vida humana. A conhecida expressão <em>ìwà l'ẹwà</em> é frequentemente traduzida como “o caráter é a beleza”.</p>
-        <a href="#sobre" class="learn-link">Continuar aprendendo <span>→</span></a>
-      </div>
-    </section>
+<section class="reflection section" id="jornada">
+  <div class="section-heading"><p class="eyebrow">OLHAR PARA DENTRO</p><h2>O que você está<br><em>cultivando em si?</em></h2><p class="section-intro">Autoconhecimento não é encontrar respostas prontas. É aprender a fazer perguntas mais verdadeiras.</p></div>
+  <div class="prompt-card"><div class="prompt-number">01 / SUA PAUSA</div><p class="prompt-question">Que atitude sua, hoje, pode expressar a pessoa que você deseja se tornar?</p><label for="reflectionInput">Escreva para você. Este espaço é seu.</label><textarea id="reflectionInput" rows="4" placeholder="Hoje, eu quero cultivar..."></textarea><div class="prompt-footer"><span>Suas anotações ficam neste dispositivo.</span><button class="button button-dark" id="saveNote">Salvar reflexão</button></div><p class="saved-message" id="noteStatus" role="status"></p></div>
+</section>
 
-    <section class="favorites section" id="favoritos">
-      <div class="section-heading">
-        <p class="eyebrow">SEU PEQUENO ACERVO</p>
-        <h2>Palavras para<br><em>levar com você.</em></h2>
-      </div>
-      <div id="favoritesList" class="favorites-list"><p class="empty-state">Suas reflexões favoritas aparecerão aqui. Guarde uma mensagem para começar.</p></div>
-    </section>
+<section class="favorites section" id="favoritos"><div class="section-heading"><p class="eyebrow">SEU PEQUENO ACERVO</p><h2>Palavras para<br><em>levar com você.</em></h2></div><div id="favoritesList" class="favorites-list"><p class="empty-state">Suas reflexões favoritas aparecerão aqui.</p></div></section>
 
-    <section class="about section" id="sobre">
-      <p class="eyebrow">UM COMPROMISSO COM A ORIGEM</p>
-      <h2>Beleza também é<br><em>honrar a raiz.</em></h2>
-      <p>IWÁ é um projeto de inspiração e aprendizado. As tradições iorubás, a Umbanda e outras religiões de matriz africana são diversas e vivas. Seus fundamentos não cabem em explicações únicas. Por isso, o conteúdo será desenvolvido com referências, contexto e, sempre que possível, escuta de pessoas e comunidades que preservam esses saberes.</p>
-    </section>
-  </main>
-
-  <footer>
-    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">I</span><span>IWÁ<small>A BELEZA DE SER</small></span></a>
-    <p>Que o conhecimento floresça em respeito.</p>
-    <span class="copyright">© <span id="year"></span> IWÁ</span>
-  </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<section class="about section"><p class="eyebrow">UM COMPROMISSO COM A ORIGEM</p><h2>Beleza também é<br><em>honrar a raiz.</em></h2><p>IWÁ é um projeto independente de inspiração e aprendizado. A tradição iorubá, a Umbanda e outras religiões de matriz africana são vivas, diversas e não intercambiáveis. Este espaço não substitui o ensinamento de comunidades, sacerdotes, sacerdotisas ou casas religiosas. Os textos de reflexão são autorais; os conceitos tradicionais são apresentados com referências e contexto.</p></section>
+</main>
+<footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">I</span><span>IWÁ<small>A BELEZA DE SER</small></span></a><p>Que o conhecimento floresça em respeito.</p><span class="copyright">© <span id="year"></span> IWÁ</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>

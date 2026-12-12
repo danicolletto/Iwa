@@ -1,27 +1,25 @@
 # IWÁ — A beleza de ser
 
-Primeira versão de um aplicativo web de autoconhecimento inspirado na sabedoria ancestral africana.
+Biblioteca digital de autoconhecimento e aprendizado inspirada na sabedoria ancestral africana.
 
 ## Arquivos
-- `index.html`: estrutura e conteúdo das seções.
-- `style.css`: identidade visual e layout responsivo.
-- `script.js`: interações, favoritos, compartilhamento e anotações locais.
+- `index.html`: estrutura, biblioteca e conteúdo.
+- `style.css`: identidade visual responsiva.
+- `script.js`: filtros, verbetes, favoritos, compartilhamento e anotações locais.
 
-## Como testar
-1. Baixe ou extraia os arquivos.
-2. Abra `index.html` em um navegador.
-3. Para editar, use seu editor de código preferido.
+## Publicação
+O projeto é estático e pode ser publicado pelo GitHub Pages usando a branch `main` e a pasta `/ (root)`.
 
-Não há dependências de instalação. As fontes são carregadas do Google Fonts; sem internet, o navegador usa fontes alternativas.
+## Conteúdo e responsabilidade cultural
+Os textos identificam o que é conceito tradicional, o que é interpretação acadêmica e o que é reflexão autoral do IWÁ. Os conceitos iorubás e as práticas da Umbanda não são tratados como sistemas idênticos. Os verbetes são introdutórios e não substituem o conhecimento transmitido por comunidades, sacerdotes, sacerdotisas, terreiros ou linhagens.
 
-## Publicar pelo GitHub Pages
-1. Crie um repositório no GitHub.
-2. Envie os quatro arquivos para a raiz do repositório.
-3. Abra **Settings → Pages**.
-4. Em **Build and deployment**, escolha **Deploy from a branch**.
-5. Selecione a branch `main` e a pasta `/ (root)`, depois salve.
+Antes de acrescentar provérbios, itãs, cantos, fundamentos ou ensinamentos religiosos específicos, validar grafia, tradução, contexto e autorização com fontes qualificadas e representantes das tradições.
 
-## Observações importantes
-- Favoritos e anotações ficam no `localStorage` do navegador/dispositivo. Não há conta, sincronização ou backend nesta versão.
-- O texto sobre ìwà é uma apresentação introdutória. Antes de publicar conteúdos tradicionais como citações literais, provérbios, itãs ou fundamentos religiosos, valide a grafia, tradução, contexto e autorização com fontes qualificadas e representantes das tradições.
-- IWÁ é um projeto independente e não representa oficialmente nenhuma casa, terreiro ou tradição religiosa.
+## Referências iniciais
+- Rowland Abiodun, “The Concept of Ìwà in Yorùbá Aesthetics”, *Problemata*, 13(1), 2022. DOI: https://doi.org/10.7443/problemata.v13i1.63351
+- Oladele Abiodun Balogun, “The Concepts of Ori and Human Destiny in Traditional Yoruba Thought: A Soft-Deterministic Interpretation”, *Nordic Journal of African Studies*, 16(1), 2007. https://njas.fi/njas/article/view/55
+- Ọlásopé O. Oyèláràn, “Èṣù and ethics in the Yorùbá world view”, *Africa*, 90(2), 2020. https://doi.org/10.1017/S0001972019000954
+- Azenabor & Oyewole, “A discourse on the fundamental principles of character in an African moral philosophy”, *African Journal of History and Culture*, 2018. https://academicjournals.org/journal/AJHC/article-full-text/5C25B3D56903
+
+## Privacidade
+Favoritos e anotações são armazenados apenas no `localStorage` do navegador/dispositivo. Esta versão não possui cadastro, sincronização ou servidor.

@@ -1,92 +1,31 @@
-const dailyMessage = "O caráter é uma beleza que não depende do olhar de ninguém: revela-se nas escolhas que fazemos quando ninguém está vendo.";
-const STORAGE_KEYS = { favorites: "iwa_favorites_v1", note: "iwa_note_v1" };
-
-const getFavorites = () => {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.favorites)) || []; }
-  catch { return []; }
+const quotes = [
+"O caráter não se revela apenas no que dizemos, mas no cuidado que colocamos em nossas escolhas.",
+"Uma vida com sentido também se constrói nos gestos pequenos que repetimos todos os dias.",
+"Escutar com atenção é reconhecer que o mundo não cabe apenas no nosso ponto de vista.",
+"Coragem não é ausência de medo: é escolher com consciência mesmo diante da dificuldade.",
+"Cuidar da comunidade também é uma forma de cuidar do caminho que compartilhamos."
+];
+const entries = {
+ iwa:{title:"Ìwà",eyebrow:"FILOSOFIA IORUBÁ · CARÁTER",lead:"A beleza de uma pessoa também se revela na qualidade de seu caráter.",context:"Ìwà é frequentemente traduzido como caráter ou modo de ser. Estudos sobre ética iorubá destacam a importância de cultivar bom caráter (ìwà rere / ìwà pẹ̀lẹ́, conforme grafia e contexto) nas relações e na vida coletiva. A expressão ìwà l’ẹwà é conhecida como “caráter é beleza”. As traduções variam e devem ser lidas dentro do contexto linguístico e cultural.",reflection:"Esta ideia convida a olhar para além da aparência e das intenções declaradas. O caráter ganha forma nas atitudes: como tratamos quem não pode nos oferecer nada, como lidamos com erros e como agimos quando é difícil fazer o que consideramos correto.",question:"Que atitude concreta pode tornar seu caráter mais próximo dos valores que você diz cultivar?",source:"Referências: Rowland Abiodun, “The Concept of Ìwà in Yorùbá Aesthetics”, Problemata (2022), DOI 10.7443/problemata.v13i1.63351; Azenabor & Oyewole, “A discourse on the fundamental principles of character in an African moral philosophy” (2018)."},
+ ori:{title:"Orí",eyebrow:"FILOSOFIA IORUBÁ · PESSOA E DESTINO",lead:"Conhecer a si mesmo também envolve refletir sobre identidade, escolhas e responsabilidade.",context:"Orí significa literalmente cabeça e, em contextos religiosos e filosóficos iorubás, pode designar uma dimensão pessoal e espiritual relacionada à individualidade e ao destino. A interpretação é debatida por estudiosos e não deve ser reduzida a uma noção moderna de intuição ou propósito pessoal. Diferentes autores discutem a relação entre destino, liberdade e responsabilidade.",reflection:"Como reflexão contemporânea — não como tradução religiosa — Orí pode nos convidar a pensar sobre a maneira como assumimos nossa história e nossas escolhas. Reconhecer limites não significa desistir de agir: significa buscar lucidez sobre o que podemos cultivar e transformar.",question:"Que parte da sua história você precisa acolher para escolher com mais consciência o próximo passo?",source:"Referência: Oladele Abiodun Balogun, “The Concepts of Ori and Human Destiny in Traditional Yoruba Thought: A Soft-Deterministic Interpretation”, Nordic Journal of African Studies, 16(1), 2007."},
+ ase:{title:"Àṣẹ",eyebrow:"FILOSOFIA E COSMOLOGIA IORUBÁ",lead:"A palavra e a ação podem ter força e consequência no mundo.",context:"Àṣẹ (também grafado axé em português) é um conceito central em tradições religiosas iorubás e afro-diaspóricas, associado à potência, autoridade ou capacidade de realização. Seu sentido é religioso e cosmológico; não equivale simplesmente a “pensamento positivo” ou energia motivacional. Os usos e explicações variam entre tradições e comunidades.",reflection:"Como convite cotidiano, podemos perguntar que efeitos nossas palavras e ações produzem. Essa aplicação é uma reflexão do IWÁ, não uma definição completa do conceito sagrado.",question:"Que palavra sua precisa virar atitude responsável?",source:"Para aprofundar, consulte estudos de religiões iorubás e afro-diaspóricas e referências específicas da tradição ou comunidade abordada. Este verbete introdutório não substitui orientação religiosa."},
+ esu:{title:"Èṣù",eyebrow:"TRADIÇÃO IORUBÁ · MEDIAÇÃO E COMUNICAÇÃO",lead:"O encontro com a diferença exige atenção, discernimento e responsabilidade.",context:"Na tradição iorubá, Èṣù é uma divindade de grande complexidade, associada, entre outros aspectos, à comunicação, à mediação, ao movimento e ao àṣẹ. Sua figura foi frequentemente distorcida por interpretações coloniais que a aproximaram do diabo cristão. Essa equivalência não descreve adequadamente Èṣù na cosmologia iorubá. A Umbanda possui suas próprias histórias, entidades, linhas e interpretações; Exu na Umbanda não deve ser automaticamente tratado como idêntico a Èṣù em toda tradição iorubá.",reflection:"Como reflexão inspirada — sem reduzir a divindade a uma metáfora de autoajuda — este tema nos chama a examinar como atravessamos conflitos, verificamos informações e assumimos as consequências das decisões.",question:"Antes de julgar uma situação ou alguém, o que você precisa compreender melhor?",source:"Referência: Ọlásopé O. Oyèláràn, “Èṣù and ethics in the Yorùbá world view”, Africa, 90(2), 2020. Para Umbanda, buscar fontes de casas e pesquisadores específicos da tradição."}
 };
-const setFavorites = (items) => localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(items));
-
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  window.clearTimeout(showToast.timer);
-  showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2400);
-}
-
-function renderFavorites() {
-  const favorites = getFavorites();
-  document.getElementById("favoriteCount").textContent = favorites.length;
-  const list = document.getElementById("favoritesList");
-  list.innerHTML = "";
-  if (!favorites.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty-state";
-    empty.textContent = "Suas reflexões favoritas aparecerão aqui. Guarde uma mensagem para começar.";
-    list.appendChild(empty);
-    return;
-  }
-  favorites.forEach((quote, index) => {
-    const item = document.createElement("article");
-    item.className = "favorite-item";
-    const text = document.createElement("p");
-    text.textContent = `“${quote}”`;
-    const remove = document.createElement("button");
-    remove.textContent = "Remover dos favoritos";
-    remove.addEventListener("click", () => {
-      const updated = getFavorites().filter((_, i) => i !== index);
-      setFavorites(updated);
-      renderFavorites();
-      showToast("Reflexão removida.");
-    });
-    item.append(text, remove);
-    list.appendChild(item);
-  });
-}
-
-document.getElementById("saveDaily").addEventListener("click", () => {
-  const favorites = getFavorites();
-  if (favorites.includes(dailyMessage)) return showToast("Esta reflexão já está nos seus favoritos.");
-  favorites.unshift(dailyMessage);
-  setFavorites(favorites);
-  renderFavorites();
-  showToast("Reflexão guardada com carinho.");
-});
-
-document.getElementById("shareDaily").addEventListener("click", async () => {
-  const shareData = { title: "IWÁ — A beleza de ser", text: dailyMessage };
-  try {
-    if (navigator.share) await navigator.share(shareData);
-    else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(`${dailyMessage}\n\nIWÁ — A beleza de ser`);
-      showToast("Mensagem copiada para compartilhar.");
-    } else showToast("Seu navegador não permite compartilhar diretamente.");
-  } catch (error) {
-    if (error.name !== "AbortError") showToast("Não foi possível compartilhar agora.");
-  }
-});
-
-const noteInput = document.getElementById("reflectionInput");
-noteInput.value = localStorage.getItem(STORAGE_KEYS.note) || "";
-document.getElementById("saveNote").addEventListener("click", () => {
-  localStorage.setItem(STORAGE_KEYS.note, noteInput.value);
-  document.getElementById("noteStatus").textContent = "Sua reflexão foi salva neste dispositivo.";
-  showToast("Anotação salva.");
-});
-
-const now = new Date();
-document.getElementById("todayDate").textContent = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "long", year: "numeric" }).format(now);
-document.getElementById("year").textContent = now.getFullYear();
-renderFavorites();
-
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("mainNav");
-menuToggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(open));
-});
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-}));
+const FAV="iwa_favorites_v2", NOTE="iwa_note_v2";
+const getFav=()=>{try{return JSON.parse(localStorage.getItem(FAV))||[]}catch{return[]}};
+const setFav=x=>localStorage.setItem(FAV,JSON.stringify(x));
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2300)}
+function renderFav(){const a=getFav(),list=document.getElementById("favoritesList");document.getElementById("favoriteCount").textContent=a.length;list.innerHTML="";if(!a.length){const p=document.createElement("p");p.className="empty-state";p.textContent="Suas reflexões favoritas aparecerão aqui. Guarde uma mensagem ou ensinamento para começar.";list.append(p);return}a.forEach((v,i)=>{const card=document.createElement("article");card.className="favorite-item";const p=document.createElement("p");p.textContent="“"+v+"”";const b=document.createElement("button");b.textContent="Remover dos favoritos";b.onclick=()=>{const n=getFav();n.splice(i,1);setFav(n);renderFav()};card.append(p,b);list.append(card)})}
+function saveFavorite(s){const a=getFav();if(a.includes(s))return toast("Este conteúdo já está nos favoritos.");a.unshift(s);setFav(a);renderFav();toast("Guardado nos seus favoritos.")}
+const today=new Date();document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).format(today);document.getElementById("year").textContent=today.getFullYear();
+const dayOfYear=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(today.getFullYear(),0,0))/86400000);const daily=quotes[dayOfYear%quotes.length];document.getElementById("dailyQuote").textContent=daily;
+document.getElementById("saveDaily").onclick=()=>saveFavorite(daily);
+document.getElementById("shareDaily").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"IWÁ — A beleza de ser",text:daily});else{await navigator.clipboard.writeText(daily+" — IWÁ");toast("Reflexão copiada.")}}catch(e){if(e.name!=="AbortError")toast("Não foi possível compartilhar agora.")}};
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.querySelectorAll(".library-card").forEach(c=>c.hidden=btn.dataset.filter!=="todos"&&c.dataset.kind!==btn.dataset.filter)}));
+let currentDetail="";
+document.querySelectorAll("[data-open]").forEach(btn=>btn.addEventListener("click",()=>{const d=entries[btn.dataset.open];currentDetail=d.title;document.getElementById("detailEyebrow").textContent=d.eyebrow;document.getElementById("detailTitle").textContent=d.title;document.getElementById("detailLead").textContent=d.lead;document.getElementById("detailContext").textContent=d.context;document.getElementById("detailReflection").textContent=d.reflection;document.getElementById("detailQuestion").textContent=d.question;document.getElementById("detailSource").textContent=d.source;document.getElementById("detailSection").hidden=false;document.getElementById("detailSection").scrollIntoView({behavior:"smooth"})}));
+document.getElementById("closeDetail").onclick=()=>{document.getElementById("detailSection").hidden=true;document.getElementById("biblioteca").scrollIntoView({behavior:"smooth"})};
+document.getElementById("saveDetail").onclick=()=>{const d=entries[Object.keys(entries).find(k=>entries[k].title===currentDetail)];saveFavorite(d.title+" — "+d.question)};
+const input=document.getElementById("reflectionInput");input.value=localStorage.getItem(NOTE)||"";document.getElementById("saveNote").onclick=()=>{localStorage.setItem(NOTE,input.value);document.getElementById("noteStatus").textContent="Sua reflexão foi salva neste dispositivo.";toast("Anotação salva.")};
+renderFav();
+const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");toggle.onclick=()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))};nav.querySelectorAll("a").forEach(a=>a.onclick=()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")});
