@@ -25,3 +25,13 @@ Favoritos e anotações ficam no `localStorage` do navegador/dispositivo. Não h
 
 ## Imagens
 As imagens do aplicativo ficam na pasta `assets/`. Ao atualizar o GitHub Pages, envie também a pasta `assets` completa, mantendo os nomes e caminhos relativos.
+
+## Atualização editorial — nações do Candomblé
+Esta versão amplia o conteúdo com páginas introdutórias sobre Ketu/Queto, Angola, Jeje e outras expressões regionais (Ijexá, Efón, Nagô, Congo e Xambá). O conteúdo diferencia Orixás, Inquices/Minkisi e Voduns e ressalta que cada nação possui línguas, histórias e fundamentos próprios. O panorama não é um ranking estatístico de popularidade.
+
+Referências de apoio para esta atualização:
+- Yeda Pessoa de Castro, “Língua e nação de candomblé”, África (USP), n. 4, 1981. DOI: https://doi.org/10.11606/issn.2526-303X.v0i4p57-76
+- “Obrigações e a construção de vínculos no candomblé”, Mana / SciELO.
+- Lisa Earl Castillo, “The ‘Ketu Nation’ of Brazilian Candomblé in Historical Context”, History in Africa, 2021.
+- Protocolo de Consulta: Povos e Comunidades Tradicionais de Matriz Africana, seção sobre Candomblé.
+- Rota da Fé Afro-Indígena em Pernambuco, Universidade Católica de Pernambuco.
