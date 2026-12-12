@@ -74,3 +74,18 @@ Correção de compatibilidade: a tela inicial agora permanece visível como fall
 ## Correção v9.2 — menu móvel
 
 O menu agora possui inicialização independente dos demais scripts, atributos de acessibilidade, controle explícito de abertura/fechamento e regras CSS específicas para telas pequenas. Isso evita que uma falha em outro recurso impeça o botão do menu de responder.
+
+
+## Correção v9.3 — controlador único do menu
+
+Removido o segundo listener que duplicava o evento do botão. O menu passa a ter um único controlador de abertura/fechamento, atualiza `aria-expanded` e fecha ao selecionar um link.
+
+
+## Correção v9.4 — erro de sintaxe no JavaScript
+
+Corrigido um trecho residual de código do menu que deixava o `script.js` com sintaxe inválida. Esse erro impedia a execução do restante do arquivo, incluindo os eventos do botão. O arquivo foi validado com `node --check`.
+
+
+## Validação final do JavaScript
+
+Além de corrigir o controlador duplicado do menu, foi corrigido um separador ausente no objeto de conteúdos, que causava erro de sintaxe e impedia todo o `script.js` de executar. O arquivo passou na validação `node --check`.
