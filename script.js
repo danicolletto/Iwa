@@ -55,44 +55,51 @@ renderFav();
 const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");toggle.onclick=()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))};nav.querySelectorAll("a").forEach(a=>a.onclick=()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")});
 
 
-// Navegação em áreas independentes: Início, reflexão, biblioteca, jornada e favoritos.
-(function(){
-  const viewIds = ["inicio","reflexao","caminhos","jornada","favoritos","sobre"];
-  const views = viewIds.map(id=>document.getElementById(id)).filter(Boolean);
-  const nav = document.getElementById("mainNav");
-  function activateView(id, updateHash=true){
-    if(id==="detailSection") id="caminhos";
-    if(id==="sobre") id="inicio";
-    if(!viewIds.includes(id)) id="inicio";
-    views.forEach(v=>{
-      const active = (id==="inicio" && (v.id==="inicio" || v.id==="sobre")) ? true : v.id===id;
-      v.classList.toggle("view-active",active);
-    });
-    if(nav){
-      nav.querySelectorAll("a").forEach(a=>{
-        const target=a.getAttribute("href").slice(1);
-        const current=(id==="inicio" && target==="inicio") || target===id || (id==="caminhos" && target==="caminhos");
-        if(current) a.setAttribute("aria-current","page");
-        else a.removeAttribute("aria-current");
+
+// Navegação entre seções — inicialização independente dos recursos da biblioteca.
+(function () {
+  function initSectionNavigation() {
+    var ids = ["inicio", "reflexao", "caminhos", "jornada", "favoritos", "sobre"];
+    var nav = document.getElementById("mainNav");
+    function show(id, changeHash) {
+      if (id === "sobre") id = "inicio";
+      if (ids.indexOf(id) < 0) id = "inicio";
+      ids.forEach(function (sectionId) {
+        var el = document.getElementById(sectionId);
+        if (!el) return;
+        var active = sectionId === id || (id === "inicio" && sectionId === "sobre");
+        el.classList.toggle("view-active", active);
       });
-    }
-    if(updateHash && location.hash!=="#"+id) history.replaceState(null,"","#"+id);
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
-  document.addEventListener("click",e=>{
-    const a=e.target.closest('a[href^="#"]');
-    if(!a) return;
-    const id=a.getAttribute("href").slice(1);
-    if(viewIds.includes(id) || id==="sobre"){
-      e.preventDefault();
-      activateView(id);
-      if(nav){
+      if (nav) {
+        nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          var target = a.getAttribute("href").slice(1);
+          if (target === id) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
         nav.classList.remove("open");
-        const toggle=document.getElementById("menuToggle");
-        if(toggle) toggle.setAttribute("aria-expanded","false");
+        var toggle = document.getElementById("menuToggle");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
       }
+      if (changeHash && window.history && history.replaceState) {
+        history.replaceState(null, "", "#" + id);
+      }
+      window.scrollTo(0, 0);
     }
-  });
-  const initial=location.hash.replace("#","");
-  activateView(viewIds.includes(initial)?initial:"inicio",false);
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest('a[href^="#"]');
+      if (!link) return;
+      var id = link.getAttribute("href").slice(1);
+      if (ids.indexOf(id) >= 0 || id === "sobre") {
+        event.preventDefault();
+        show(id, true);
+      }
+    });
+    var first = window.location.hash.slice(1);
+    show(ids.indexOf(first) >= 0 ? first : "inicio", false);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSectionNavigation);
+  } else {
+    initSectionNavigation();
+  }
 })();

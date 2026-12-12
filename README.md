@@ -59,3 +59,13 @@ A seção dos Orixás foi revisada para deixar de funcionar como uma sequência 
 A pasta `assets` agora inclui ilustrações editoriais individuais para Èṣù, Ogum, Oxóssi, Oxum, Iemanjá, Oxalá, Xangô, Iansã, Nanã, Obaluaiê/Omolu, Ossaim, Oxumarê, Logunedé, Obá, Ewá e Ancestralidade. As imagens foram criadas como uma série visual coesa e recortadas de uma prancha 4×4. São interpretações artísticas contemporâneas, não retratos oficiais, imagens litúrgicas ou representações autorizadas por comunidades religiosas.
 
 Para publicar esta versão, envie a pasta `assets` inteira e substitua `index.html`. Mantenha `style.css` e `script.js` da versão v7. Preserve exatamente os nomes e caminhos dos arquivos.
+
+
+## Atualização v9 — navegação por seções
+
+O site agora organiza a experiência em áreas independentes: Início, Reflexão do dia, Biblioteca, Meu espaço e Favoritos. A biblioteca mantém filtros por tema e abre cada reflexão em uma leitura individual, evitando que todo o conteúdo fique exposto de uma vez. A navegação principal e os links internos alternam entre áreas; em dispositivos móveis, os filtros podem ser percorridos horizontalmente.
+
+
+## Correção v9.1 — tela inicial e navegação
+
+Correção de compatibilidade: a tela inicial agora permanece visível como fallback mesmo se o JavaScript demorar a carregar. A navegação entre seções foi simplificada e inicializada de forma defensiva. Se o navegador bloquear o script, o conteúdo inicial não fica em branco.

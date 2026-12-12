@@ -20,6 +20,8 @@
 
 /* Navegação por áreas: leitura em telas menores, sem uma página interminável */
 .app-view { display: none; }
+/* Fallback: a página inicial permanece visível mesmo se o JavaScript falhar. */
+#inicio { display: flex; }
 .app-view.view-active { display: block; }
 #detailSection[hidden] { display: none !important; }
 .library-intro {
@@ -51,3 +53,6 @@
 
 #inicio.view-active { display: flex; }
 @media (max-width: 700px) { #inicio.view-active { display: flex; flex-direction: column; } }
+
+#inicio.view-active { display: flex !important; }
+.app-view.view-active:not(#inicio) { display: block !important; }
