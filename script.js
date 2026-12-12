@@ -1,39 +1,3 @@
-/* Menu móvel independente dos demais recursos */
-(function () {
-  function bindMenu() {
-    var button = document.getElementById("menuToggle");
-    var menu = document.getElementById("mainNav");
-    if (!button || !menu || button.dataset.menuReady === "1") return;
-    button.dataset.menuReady = "1";
-    button.addEventListener("click", function (event) {
-      event.preventDefault();
-      event.stopPropagation();
-      var isOpen = menu.classList.toggle("open");
-      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      button.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-    });
-    menu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        menu.classList.remove("open");
-        button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", "Abrir menu");
-      });
-    });
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bindMenu);
-  } else {
-    bindMenu();
-  }
-})();
-
-const reflections=[
- {text:"O caráter não se revela apenas no que dizemos, mas no cuidado que colocamos em nossas escolhas.",origin:"Reflexão autoral do IWÁ, inspirada no valor ético de Ìwà na tradição iorubá. Não é citação literal nem provérbio tradicional.",question:"Que atitude concreta pode aproximar suas escolhas dos valores que você deseja cultivar?"},
- {text:"A coragem também está em reconhecer quando é hora de mudar a rota.",origin:"Reflexão autoral do IWÁ. A imagem do caminho é usada aqui como metáfora contemporânea, não como ensinamento ritual.",question:"Em que situação você precisa trocar a insistência pela capacidade de aprender?"},
- {text:"Ninguém constrói uma vida inteira sozinho: nossas escolhas também tocam a vida de outras pessoas.",origin:"Reflexão autoral sobre interdependência e vida comunitária, em diálogo com estudos de filosofias africanas diversas.",question:"Quem é afetado pelas decisões que você toma hoje?"},
- {text:"Escutar com atenção é reconhecer que o mundo não cabe apenas no nosso ponto de vista.",origin:"Reflexão autoral do IWÁ sobre convivência, diálogo e humildade.",question:"Que pessoa ou experiência você poderia escutar com mais abertura?"},
- {text:"A sensibilidade não diminui a força; pode ajudar a escolher como usá-la.",origin:"Reflexão autoral inspirada simbolicamente em imagens das águas e em narrativas associadas a Oxum. Não é um itã.",question:"Como você pode agir com firmeza sem perder a sensibilidade?"}
-];
 const entries={
 iwa:{title:"Ìwà — caráter e essência",tag:"CONCEITO IORUBÁ · ÉTICA",lead:"A beleza de uma pessoa também se revela na qualidade de seu caráter.",context:"Ìwà é frequentemente traduzido como caráter ou modo de ser. Estudos sobre ética iorubá destacam a importância de cultivar bom caráter nas relações e na vida coletiva. A expressão ìwà l’ẹwà é conhecida como “caráter é beleza”. Grafias, traduções e interpretações devem ser consideradas no contexto linguístico e cultural.",reflection:"O caráter ganha forma nas atitudes: como tratamos quem não pode nos oferecer nada, como lidamos com erros e como agimos quando é difícil fazer o que consideramos correto. Esta aplicação cotidiana é uma reflexão editorial do IWÁ.",question:"Que atitude concreta pode tornar seu caráter mais próximo dos valores que você diz cultivar?",source:"Referência inicial: Rowland Abiodun, “The Concept of Ìwà in Yorùbá Aesthetics”, Problemata, 13(1), 2022, DOI 10.7443/problemata.v13i1.63351."},
 ori:{title:"Orí — identidade e destino",tag:"CONCEITO IORUBÁ · PESSOA",lead:"Conhecer a si mesmo também envolve refletir sobre identidade, escolhas e responsabilidade.",context:"Orí significa literalmente cabeça e, em contextos religiosos e filosóficos iorubás, pode designar uma dimensão pessoal e espiritual relacionada à individualidade e ao destino. Não deve ser reduzido a uma noção moderna de intuição ou propósito. Há debates sobre a relação entre destino, liberdade e responsabilidade.",reflection:"Como reflexão contemporânea — não como tradução religiosa — Orí pode nos convidar a pensar sobre como assumimos nossa história e nossas escolhas. Reconhecer limites não significa desistir de agir: significa buscar lucidez sobre o que podemos cultivar e transformar.",question:"Que parte da sua história você precisa acolher para escolher com mais consciência o próximo passo?",source:"Referência inicial: Oladele Abiodun Balogun, “The Concepts of Ori and Human Destiny in Traditional Yoruba Thought”, Nordic Journal of African Studies, 16(1), 2007."},
@@ -81,7 +45,19 @@ document.getElementById("backToPaths").onclick=()=>{document.getElementById("det
 document.getElementById("saveEntry").onclick=()=>{if(activeEntry)saveFav(entries[activeEntry].title+" — "+entries[activeEntry].question)};
 const note=document.getElementById("reflectionInput");note.value=localStorage.getItem(NOTE)||"";document.getElementById("saveNote").onclick=()=>{localStorage.setItem(NOTE,note.value);document.getElementById("noteStatus").textContent="Sua anotação foi salva neste dispositivo.";toast("Anotação salva.")};
 renderFav();
-const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");toggle.onclick=()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))};nav.querySelectorAll("a").forEach(a=>a.onclick=()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")});
+const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
+if(toggle && nav){
+  toggle.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded",String(open));
+    toggle.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
+  });
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded","false");
+    toggle.setAttribute("aria-label","Abrir menu");
+  }));
+}toggle.setAttribute("aria-expanded","false")});
 
 
 
