@@ -12,8 +12,16 @@
 <body>
 <header class="topbar">
   <a class="brand" href="#inicio"><span class="brand-mark">I</span><span>IWÁ<small>SABEDORIA ANCESTRAL</small></span></a>
-  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="mainNav" aria-expanded="false"><span aria-hidden="true">☰</span></button>
-  <nav id="mainNav"><a href="#inicio">Início</a><a href="#reflexao">Reflexão do dia</a><a href="#caminhos">Biblioteca</a><a href="#jornada">Meu espaço</a><a href="#favoritos">Favoritos <span id="favoriteCount">0</span></a></nav>
+  <details class="mobile-nav">
+    <summary aria-label="Abrir navegação"><span class="nav-hamburger" aria-hidden="true">☰</span><span class="nav-close" aria-hidden="true">×</span></summary>
+    <nav id="mainNav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#reflexao">Reflexão do dia</a>
+      <a href="#caminhos">Biblioteca</a>
+      <a href="#jornada">Meu espaço</a>
+      <a href="#favoritos">Favoritos <span id="favoriteCount">0</span></a>
+    </nav>
+  </details>
 </header>
 <main>
 <section class="app-view hero" id="inicio">
